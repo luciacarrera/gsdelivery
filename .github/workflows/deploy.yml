@@ -29,7 +29,7 @@ jobs:
       # and served at /gsdelivery/<tag>/. To add one, tag a commit and add it to the list.
       - name: Build archived versions
         run: |
-          for tag in v1; do
+          for tag in v1 v2; do
             git fetch --depth=1 origin "refs/tags/$tag:refs/tags/$tag"
             git worktree add "../snap-$tag" "$tag"
             (cd "../snap-$tag" && npm ci && npx vite build --base="/gsdelivery/$tag/" --outDir "$GITHUB_WORKSPACE/dist/$tag" --emptyOutDir)
