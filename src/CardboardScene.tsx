@@ -1064,27 +1064,33 @@ export default function CardboardScene({
   resetKey,
   onCameraFrame,
   textBand,
+  active = true,
+  closer = 1,
 }: {
   flat: boolean
   resetKey: number
   onCameraFrame?: (q: Quaternion) => void
   // Where the page's texts leave room, so the 2D view centres the net between them
   textBand?: TextBand
+  // false pauses rendering (e.g. while the box is off screen)
+  active?: boolean
+  // Scales the starting camera distance: below 1 frames the box tighter (for a small canvas)
+  closer?: number
 }) {
   // Start further back on narrow screens so the whole box fits; HOME_ZOOM_OUT pulls both back a step
   const home = useMemo(
     () =>
       (window.innerWidth < 640 ? new Vector3(5.4, 3.9, 6.6) : new Vector3(3.6, 2.6, 4.4)).multiplyScalar(
-        HOME_ZOOM_OUT,
+        HOME_ZOOM_OUT * closer,
       ),
-    [],
+    [closer],
   )
   // Fold progress (0 = closed box, 1 = flat die-cut), shared so the camera and the unfold can be sequenced
   const progress = useRef(flat ? 1 : 0)
   const foldHold = useRef(false)
 
   return (
-    <Canvas camera={{ position: home.toArray(), fov: FOV }} gl={{ alpha: true }}>
+    <Canvas camera={{ position: home.toArray(), fov: FOV }} gl={{ alpha: true }} frameloop={active ? 'always' : 'never'}>
       <ambientLight color="#fffaf0" intensity={1.4} />
       <CameraLight />
 
