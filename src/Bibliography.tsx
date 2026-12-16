@@ -68,7 +68,7 @@ export default function Bibliography({ year }: { year: number }) {
       <footer className="px-6 pt-8 pb-[calc(1rem+env(safe-area-inset-bottom))] text-sm text-bark-muted sm:px-10">
         <p className="text-right">
           <a href="#" className={linkClass}>
-            Diagram
+            Presentation
           </a>
         </p>
         <p className="mt-1 text-right">© {year} Corrugated Metabolism</p>
